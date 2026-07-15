@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCategoriaStore } from '../store/categoriaStore';
-import { CategoriaList } from '../components/CategoriaList';
+import { CategoriaSortableList } from '../components/CategoriaSortableList';
 import { CategoriaForm } from '../components/CategoriaForm';
 import { useToast } from '../hooks/useToast';
 import type { Categoria } from '../interfaces';
@@ -61,31 +61,24 @@ export const CategoriasPage = () => {
     setShowForm(true);
   };
 
-  // Reordenar por arrastre (simplificado: botón para ordenar alfabéticamente)
-  // const handleReorder = async () => {
-  //   const sorted = [...categorias].sort((a, b) =>
-  //     a.nombre.localeCompare(b.nombre),
-  //   );
-  //   await reordenar(sorted.map((c) => c.id));
-  //   success('Categorías reordenadas');
-  // };
+  const handleReorder = async (ids: string[]) => {
+    try {
+      await reordenar(ids);
+      success('Orden actualizado');
+    } catch (err: any) {
+      toastError(err.response?.data?.error || 'Error al reordenar');
+    }
+  };
 
   return (
     <div>
-      <CategoriaList
+      <CategoriaSortableList
         categorias={categorias}
         onEdit={handleEdit}
         onDelete={handleDelete}
         onAdd={handleAdd}
+        onReorder={handleReorder}
       />
-      {/* <div className='mt-4'>
-        <button
-          onClick={handleReorder}
-          className='bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600'
-        >
-          Reordenar alfabéticamente
-        </button>
-      </div> */}
       {showForm && (
         <CategoriaForm
           categoria={editing}

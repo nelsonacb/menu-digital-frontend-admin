@@ -10,4 +10,4 @@ export const updateCategoria = (id: string, data: { nombre: string }) =>
   api.put<Categoria>(`/categorias/${id}`, data);
 export const deleteCategoria = (id: string) => api.delete(`/categorias/${id}`);
 export const reordenarCategorias = (ids: string[]) =>
-  api.put<Categoria[]>('/categorias/reordenar', { ids });
+  api.post<Categoria[]>('/categorias/reordenar', { ids });
