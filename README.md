@@ -1,5 +1,7 @@
 # Menu Digital Chilao
 
+![App Screenshot](./public/screenshot1.png)
+
 Sistema completo de gestión de menú digital para bar/restaurante, compuesto por tres módulos:
 
 - Backend (API REST con Node.js, Express, SQLite)
@@ -7,6 +9,8 @@ Sistema completo de gestión de menú digital para bar/restaurante, compuesto po
 - Admin Frontend (panel de administración para CRUD de categorías y productos)
 
 - Client Frontend (visualización pública del menú)
+
+![App Screenshot](./public/screenshot2.png)
 
 ## 🖥 Admin Frontend
 
@@ -35,12 +39,15 @@ Clonar el repositorio y acceder a la carpeta admin-frontend.
 Instalar dependencias:
 
 `npm install`
+
 Crear archivo .env con la URL del backend:
 
 `VITE_API_URL=http://localhost:5000/api`
+
 Iniciar en modo desarrollo:
 
 `npm run dev`
+
 Construir para producción:
 
 `npm run build`
